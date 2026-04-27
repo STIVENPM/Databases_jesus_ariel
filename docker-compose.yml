@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lavadero
+      POSTGRES_USER: lavadero_user
+      POSTGRES_PASSWORD: lavadero_pass
+    ports:
+      - "25434:5432"

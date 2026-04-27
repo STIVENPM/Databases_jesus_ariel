@@ -1,0 +1,55 @@
+name: Database CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: lavadero
+          POSTGRES_USER: lavadero_user
+          POSTGRES_PASSWORD: lavadero_pass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lavadero_user -d lavadero"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Liquibase changelog
+        run: |
+          docker run --rm --network host \
+            -v "${{ github.workspace }}:/liquibase/changelog" \
+            -w /liquibase/changelog \
+            liquibase/liquibase:4.29 \
+            --url=jdbc:postgresql://localhost:5432/lavadero \
+            --username=lavadero_user \
+            --password=lavadero_pass \
+            --changelog-file=changelog-master.yaml \
+            validate
+
+      - name: Run Liquibase update
+        run: |
+          docker run --rm --network host \
+            -v "${{ github.workspace }}:/liquibase/changelog" \
+            -w /liquibase/changelog \
+            liquibase/liquibase:4.29 \
+            --url=jdbc:postgresql://localhost:5432/lavadero \
+            --username=lavadero_user \
+            --password=lavadero_pass \
+            --changelog-file=changelog-master.yaml \
+            update

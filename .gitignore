@@ -1,0 +1,6 @@
+databasechangelog.csv
+liquibase.properties
+postgres-data/
+*.log
+.idea/
+.vscode/

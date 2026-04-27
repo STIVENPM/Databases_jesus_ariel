@@ -1,0 +1,6 @@
+changeLogFile=changelog-master.yaml
+url=jdbc:postgresql://localhost:25434/lavadero
+username=lavadero_user
+password=lavadero_pass
+driver=org.postgresql.Driver
+logLevel=INFO

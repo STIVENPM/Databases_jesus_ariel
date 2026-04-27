@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-enable-pgcrypto
+      author: aprendiz
+      logicalFilePath: 01_ddl/00_extensions/001_enable_pgcrypto.sql
+      labels: "ddl,extensions,uuid"
+      comment: Enables pgcrypto to use gen_random_uuid in PostgreSQL.
+      changes:
+        - sqlFile:
+            path: 001_enable_pgcrypto.sql
+            relativeToChangelogFile: true
+            stripComments: false
+      rollback:
+        - sqlFile:
+            path: ../../05_rollbacks/01_ddl/00_extensions/001_enable_pgcrypto.rollback.sql
+            relativeToChangelogFile: true
+            stripComments: false

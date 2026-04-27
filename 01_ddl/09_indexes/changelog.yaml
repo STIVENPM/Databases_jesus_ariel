@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-lavadero-indexes
+      author: aprendiz
+      logicalFilePath: 01_ddl/09_indexes/001_create_indexes.sql
+      labels: "ddl,indexes"
+      comment: Creates indexes for foreign keys and common searches.
+      changes:
+        - sqlFile:
+            path: 001_create_indexes.sql
+            relativeToChangelogFile: true
+            stripComments: false
+      rollback:
+        - sqlFile:
+            path: ../../05_rollbacks/01_ddl/09_indexes/001_create_indexes.rollback.sql
+            relativeToChangelogFile: true
+            stripComments: false

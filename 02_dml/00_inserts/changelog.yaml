@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-insert-usuarios
+      author: aprendiz
+      logicalFilePath: 02_dml/00_inserts/001_insert_usuarios.sql
+      labels: "dml,inserts,usuario"
+      comment: Inserts initial users.
+      changes:
+        - sqlFile:
+            path: 001_insert_usuarios.sql
+            relativeToChangelogFile: true
+            stripComments: false
+      rollback:
+        - sqlFile:
+            path: ../../05_rollbacks/02_dml/00_inserts/001_insert_usuarios.rollback.sql
+            relativeToChangelogFile: true
+            stripComments: false
+  - changeSet:
+      id: 007-insert-vehiculos
+      author: aprendiz
+      logicalFilePath: 02_dml/00_inserts/002_insert_vehiculos.sql
+      labels: "dml,inserts,vehiculo"
+      comment: Inserts initial vehicles.
+      changes:
+        - sqlFile:
+            path: 002_insert_vehiculos.sql
+            relativeToChangelogFile: true
+            stripComments: false
+      rollback:
+        - sqlFile:
+            path: ../../05_rollbacks/02_dml/00_inserts/002_insert_vehiculos.rollback.sql
+            relativeToChangelogFile: true
+            stripComments: false
+  - changeSet:
+      id: 008-insert-servicios
+      author: aprendiz
+      logicalFilePath: 02_dml/00_inserts/003_insert_servicios.sql
+      labels: "dml,inserts,servicio"
+      comment: Inserts initial services.
+      changes:
+        - sqlFile:
+            path: 003_insert_servicios.sql
+            relativeToChangelogFile: true
+            stripComments: false
+      rollback:
+        - sqlFile:
+            path: ../../05_rollbacks/02_dml/00_inserts/003_insert_servicios.rollback.sql
+            relativeToChangelogFile: true
+            stripComments: false
